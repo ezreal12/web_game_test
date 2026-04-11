@@ -1,0 +1,38 @@
+/* 기본 레이아웃 */
+body {
+  margin: 0;
+  background: #1a1a2e;
+  color: #eee;
+  font-family: monospace;
+  overflow: hidden;
+  touch-action: none;
+}
+.game-container { display: flex; width: 100vw; height: 100vh; }
+.merge-panel { flex: 1; position: relative; }
+.dungeon-panel { flex: 1; position: relative; }
+canvas { width: 100%; height: 100%; display: block; }
+
+/* 모바일 대응 */
+@media (max-width: 768px) {
+  .game-container {
+    flex-direction: column;
+  }
+  .merge-panel {
+    flex: none;
+    height: 45vh;
+  }
+  .dungeon-panel {
+    flex: none;
+    height: 45vh;
+  }
+  .top-bar {
+    height: 10vh;
+    font-size: 12px;
+  }
+}
+
+/* 태블릿 대응 */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .merge-panel { flex: 2; }
+  .dungeon-panel { flex: 3; }
+}
